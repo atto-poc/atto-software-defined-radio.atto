@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Synthetic IQ source, filter pipeline, FFT stage, spectrum display. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Use generated signals, bounded complex sample blocks, FIR filtering and FFT; compare numeric outputs to independent DFT oracle before authorized hardware adapter.
+
+### Executable acceptance workload
+Generate two tones, verify spectral peaks, filter one, test discontinuity and buffer overload.
+
+### Formal obligations
+Numerical tolerance, finite values, sample accounting and buffer bounds. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Samples/sec, FFT latency, allocation and spectrum accuracy. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
